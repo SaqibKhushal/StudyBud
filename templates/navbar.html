@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}My Website{% endblock %}</title>
+    <style>
+      /* Reset default margin and padding */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* Navbar */
+      nav {
+        background-color: #0f172a;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+      }
+
+      nav .logo {
+        font-size: 1.4rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #60a5fa;
+      }
+
+      /* Header section */
+      header {
+        background: linear-gradient(to right, #1e3a8a, #2563eb);
+        color: white;
+        text-align: center;
+        padding: 4rem 2rem;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      header p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      /* Main content area */
+      main {
+        padding: 2rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        nav ul {
+          flex-direction: column;
+          background: #1e293b;
+          position: absolute;
+          top: 60px;
+          right: 0;
+          width: 100%;
+          display: none;
+        }
+
+        nav ul.active {
+          display: flex;
+        }
+
+        nav .menu-toggle {
+          display: block;
+          cursor: pointer;
+        }
+      }
+
+      nav .menu-toggle {
+        display: none;
+        font-size: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav>
+      <div class="logo">MySite</div>
+      <div class="menu-toggle">&#9776;</div>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header Section -->
+    <header>
+      <h1>Welcome to My Website</h1>
+      <p>Build fast and scalable apps with Django</p>
+    </header>
+
+    <!-- Main Content (Django Block) -->
+    <main>
+      {% block content %}
+      <p>
+        This is the main content area. Other pages will override this block.
+      </p>
+      {% endblock %}
+    </main>
+
+    <script>
+      // Toggle menu for small screens
+      const toggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector("nav ul");
+
+      toggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
