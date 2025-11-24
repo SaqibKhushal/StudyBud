@@ -1,9 +1,18 @@
- {% extends 'main.html' %}
+{% extends 'main.html' %}
 
-{% block body %}
-  <p>
-    {% for room in rooms %}
-      <h3>{{ room.id }} -- <a href="{% url 'room' room.id %}">{{ room.name }}</a></h3>
-    {% endfor %}
-  </p>
+{% block title %}
+Home | StudyBud
+{% endblock %}
+
+{% block content %}
+<h2>Available Rooms</h2>
+
+{% for room in rooms %}
+    <h3>
+        {{ room.id }} —
+        <a href="{% url 'room' room.id %}">{{ room.name }}</a>
+    </h3>
+{% empty %}
+    <p>No rooms available.</p>
+{% endfor %}
 {% endblock %}

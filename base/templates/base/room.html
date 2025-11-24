@@ -1,6 +1,10 @@
 {% extends 'main.html' %}
 
-{% block body %}
-   <h2>{{ room.name }}</h2>
-   <p>{{ room.desc }}</p>
+{% block title %}
+{{ room.name }} | StudyBud
+{% endblock %}
+
+{% block content %}
+<h2>{{ room.name }}</h2>
+<p>{{ room.description }}</p>
 {% endblock %}
