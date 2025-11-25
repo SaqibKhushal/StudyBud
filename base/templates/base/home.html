@@ -1,18 +1,27 @@
 {% extends 'main.html' %}
 
 {% block title %}
-Home | StudyBud
+    Home | StudyBud
 {% endblock %}
 
 {% block content %}
-<h2>Available Rooms</h2>
+    <h2>Available Rooms</h2>
+    <a href="{% url 'create-room' %}">Create Room</a>
 
-{% for room in rooms %}
-    <h3>
-        {{ room.id }} —
-        <a href="{% url 'room' room.id %}">{{ room.name }}</a>
-    </h3>
-{% empty %}
-    <p>No rooms available.</p>
-{% endfor %}
+    {% for room in rooms %}
+        <div>
+            <span>@{{ room.host.username }}</span>
+
+            <h3>
+                {{ room.id }} --
+                <a href="{% url 'room' room.id %}">{{ room.name }}</a>
+            </h3>
+
+            <small>{{ room.topic.name }}</small>
+
+            <hr />
+        </div>
+    {% empty %}
+        <p>No rooms available.</p>
+    {% endfor %}
 {% endblock %}
